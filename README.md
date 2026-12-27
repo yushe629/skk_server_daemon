@@ -1,21 +1,29 @@
 # skk-server
 
-yaskkserv2をsystemdで動かす
+yaskkserv2をsystemdとして動かすセットアップスクリプト群
 
-https://github.com/wachikun/yaskkserv2
+`$HOME/skk_server_daemon` に clone することを想定
 
-`$HOME`にcloneしてくることを想定
+## setup
 
-created_dict.sh: 辞書ファイル作成
-start_server.sh: 起動スクリプト
+サーバは[ここ](https://github.com/wachikun/yaskkserv2)からもってきてビルドする
 
-## Usage
+```sh
+cargo build --release
+sudo cp -av target/release/yaskkserv2 /usr/local/sbin/
+sudo cp -av target/release/yaskkserv2_make_dictionary /usr/local/bin/
+
+```
+
+辞書は[ここ](https://skk-dev.github.io/dict/)からダウンロードできる
+wget & gunzipで使えるようにする
+
 ```sh
 # 辞書生成, systemd用のリンク作成
-$ bash create_dict.sh && bash create_link.sh
+bash create_dict.sh && bash create_link.sh
 
 # systemdとして起動
-$ systemctl --user reload-daemon
-$ systemctl --user start yaskkserv2.service
+systemctl --user daemon-reload
+systemctl --user start yaskkserv2.service
 
 ```

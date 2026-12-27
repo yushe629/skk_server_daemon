@@ -4,7 +4,7 @@ After=network.target
 
 [Service]
 Type=forking
-ExecStart=/usr/local/sbin/yaskkserv2 --google-japanese-input=last %h/skk_server/dict.yaskkserv2
+ExecStart=/usr/local/sbin/yaskkserv2 --google-japanese-input=last %h/skk_server_daemon/dict.yaskkserv2
 Restart=always
 
 [Install]
